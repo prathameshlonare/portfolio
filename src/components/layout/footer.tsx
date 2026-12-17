@@ -129,6 +129,12 @@ export function Footer() {
             </h2>
             <ul className="flex flex-col">
               <li>
+                <TransitionLink href="/work/#aws-three-tier-iac" className={linkCls}>
+                  <span className={numCls}>→</span>
+                  AWS 3-Tier Terraform
+                </TransitionLink>
+              </li>
+              <li>
                 <TransitionLink href="/work/#duokart" className={linkCls}>
                   <span className={numCls}>→</span>
                   DuoKart Multi-Tier

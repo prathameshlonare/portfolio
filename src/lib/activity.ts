@@ -30,6 +30,7 @@ export interface ActivitySnapshot {
 const OWNER = "prathameshlonare";
 
 const REPOS = [
+  { slug: "aws-three-tier-iac-stack", name: "3-Tier IaC" },
   { slug: "duokart", name: "DuoKart" },
   { slug: "Dorm-and-Dish", name: "Dorm-Dish" },
   { slug: "Online-voting-system", name: "Voting" },

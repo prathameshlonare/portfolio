@@ -83,8 +83,8 @@ const STACK_CATEGORIES: StackCategoryProps[] = [
       {
         name: "Terraform",
         badge: "Declarative IaC",
-        context: "Cloud Infrastructure",
-        description: "Declarative AWS provisioning with S3 remote state and DynamoDB state locking.",
+        context: "3-Tier AWS Stack",
+        description: "7-module HCL provisioning with S3 remote state, native .tflock locking, and TFLint CI checks.",
         depth: 4,
       },
       {

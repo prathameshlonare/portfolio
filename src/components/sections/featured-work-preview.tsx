@@ -28,7 +28,7 @@ export function FeaturedWorkPreview() {
           <NeoCard
             key={project.name}
             variant={idx % 2 === 0 ? "orange" : "purple"}
-            className="flex flex-col h-full"
+            className={`flex flex-col h-full ${idx === 0 && projects.length % 2 === 1 ? "md:col-span-2" : ""}`}
           >
             <div className="flex justify-between items-center gap-2 mb-4 pb-3 border-b-2 border-[#1A1A2E]">
               <span className="font-mono text-xs font-bold text-[#1A1A2E]">
@@ -46,7 +46,7 @@ export function FeaturedWorkPreview() {
             </h3>
 
             {project.image && (
-              <div className="w-full h-36 md:h-44 mb-4 border-2 border-[#1A1A2E] bg-black shadow-[2px_2px_0px_#1A1A2E] md:shadow-[3px_3px_0px_#1A1A2E] relative overflow-hidden group">
+              <div className={`w-full mb-4 border-2 border-[#1A1A2E] bg-black shadow-[2px_2px_0px_#1A1A2E] md:shadow-[3px_3px_0px_#1A1A2E] relative overflow-hidden group ${idx === 0 && projects.length % 2 === 1 ? "h-44 md:h-64" : "h-36 md:h-44"}`}>
                 <img
                   src={project.image}
                   alt={`${project.name} Architecture / Screenshot`}

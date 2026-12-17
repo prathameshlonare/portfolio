@@ -18,6 +18,41 @@ export const metadata: Metadata = {
 
 const CLOUD_CASE_STUDIES = [
   {
+    id: "aws-three-tier-iac",
+    title: "Multi-Tier AWS Web Infrastructure (Terraform IaC)",
+    subtitle: "7-Module VPC, ALB, Private EC2 ASG, RDS MySQL 8.0 & Native S3 State Locking",
+    year: "2026",
+    problem:
+      "Manual AWS console setup causes configuration drift, leaves SSH and compute subnets exposed, hardcodes database secrets, and generates ongoing NAT Gateway and RDS charges when dev environments sit idle.",
+    role: "Cloud Infrastructure Engineer: designed and provisioned 7 isolated Terraform modules (vpc, s3, rds, iam, alb, compute, observability), dev/prod variable files, GitHub Actions validation CI, live 50-resource verification, and S3 lock-recovery RCA.",
+    method: [
+      "Architected a 2-AZ VPC in eu-north-1 using for_each over AZ maps (preventing index-shift subnet recreation) with non-overlapping dev/prod CIDRs (10.0.0.0/16 vs 10.1.0.0/16) and a boolean enable_nat_gateway toggle ($0 idle when false).",
+      "Hardened private EC2 instances (t3.micro, Amazon Linux 2023) with zero public IPs, encrypted 8 GiB gp3 volumes, IMDSv2 required (http_tokens = required), zero port 22 SSH ingress, and AWS SSM Session Manager access.",
+      "Chained security groups (ALB SG -> EC2 SG :80 -> RDS SG :3306) with create_before_destroy lifecycles and scoped EC2 IAM policies strictly to exact S3 bucket, SSM parameter, and CloudWatch Log Group ARNs.",
+      "Generated RDS MySQL 8.0 credentials via random_password into SSM Parameter Store SecureString ($0 vs $0.40/secret/mo) and used Terraform 1.10+ native S3 .tflock conditional-write locking (use_lockfile = true) with zero DynamoDB table overhead.",
+      "Configured ELB ASG health checks (180s grace period), 7-day CloudWatch Log Group, 3 CloudWatch alarms (ALB unhealthy hosts, ALB 5xx, RDS CPU) routed to SNS, and GitHub Actions CI (terraform fmt, validate, tflint).",
+    ],
+    outcome: [
+      "Provisioned 50 live AWS resources in eu-north-1 and verified GET /health (200 OK), GET / incrementing rds_total_visits (1 -> 5) in RDS MySQL 8.0.46, S3 marker write (instances/i-0f2caf0b94df4e290.txt), and 3/3 CloudWatch alarms OK.",
+      "Recovered a transient DNS interruption during S3 remote state upload (412 PreconditionFailed on .tflock) using terraform force-unlock and state push without recreating any live resource, documented in RCA.md.",
+      "Executed clean terraform destroy (50 destroyed) and confirmed zero leftover ELBv2, RDS, NAT Gateway, EIP, or EC2 resources via AWS CLI audit.",
+      "Held idle dev infrastructure cost at $0.00/mo via Free-Tier sizing and toggleable NAT Gateway gating.",
+    ],
+    tech: ["Terraform >= 1.10", "AWS VPC", "ALB", "EC2 Auto Scaling", "RDS MySQL 8.0", "S3", "IAM", "SSM Parameter Store", "CloudWatch", "SNS", "GitHub Actions", "TFLint"],
+    githubUrl: "https://github.com/prathameshlonare/aws-three-tier-iac-stack",
+    liveUrl: "https://prathameshlonare.github.io/aws-three-tier-iac-stack/",
+    images: [
+      { src: "/projects/aws-three-tier-iac-stack/01-alb-app-json-response.png", alt: "Live ALB JSON response showing rds_total_visits, S3 object count, and CloudWatch log group" },
+      { src: "/projects/aws-three-tier-iac-stack/02-alb-target-group-healthy.png", alt: "ALB Target Group showing 1 Healthy private EC2 target" },
+      { src: "/projects/aws-three-tier-iac-stack/03-rds-mysql-summary.png", alt: "Private RDS MySQL 8.0 instance Available in eu-north-1b" },
+      { src: "/projects/aws-three-tier-iac-stack/04-rds-mysql-configuration.png", alt: "RDS MySQL 8.0.46 configuration with encrypted 20 GiB gp2 storage" },
+      { src: "/projects/aws-three-tier-iac-stack/05-cloudwatch-alarms-ok.png", alt: "Three CloudWatch alarms in OK state" },
+      { src: "/projects/aws-three-tier-iac-stack/06-cloudwatch-application-map.png", alt: "CloudWatch application map showing ALB telemetry" },
+      { src: "/projects/aws-three-tier-iac-stack/07-cloudwatch-infrastructure.png", alt: "CloudWatch infrastructure view for ASG and ALB" },
+      { src: "/projects/aws-three-tier-iac-stack/08-s3-artifacts-object.png", alt: "S3 artifacts object written by private EC2 instance" },
+    ],
+  },
+  {
     id: "duokart",
     title: "DuoKart Multi-Tier Cloud Infrastructure",
     subtitle: "High Availability, Auto Scaling & Asynchronous Order Decoupling",

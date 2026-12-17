@@ -35,11 +35,11 @@ export function Metrics() {
                 <MonoLabel className="text-[8px] sm:text-[9px] md:text-[11px] truncate">PRODUCTION STACKS</MonoLabel>
               </div>
               <div className="text-xl sm:text-2xl md:text-[var(--text-section)] font-black text-[#1A1A2E] leading-tight py-0.5 sm:py-1">
-                <NumberTicker value={3} />
+                <NumberTicker value={4} />
               </div>
             </div>
             <p className="font-mono text-[9px] sm:text-[10px] md:text-xs text-zinc-600 mt-1 md:mt-2 font-medium leading-tight">
-              DuoKart, Dorm-Dish, Voting. All infra as code
+              3-Tier Terraform, DuoKart, Dorm-Dish, Voting. All IaC
             </p>
           </div>
 

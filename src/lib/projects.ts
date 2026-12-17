@@ -16,6 +16,23 @@ export interface ProjectItem {
 
 export const cloudProjects: ProjectItem[] = [
   {
+    name: "AWS Three-Tier IaC Stack",
+    year: "2026",
+    category: "cloud",
+    description:
+      "Modular 7-module Terraform stack (ALB -> private EC2 ASG -> private RDS MySQL 8.0) in eu-north-1. Enforces IMDSv2, zero SSH port 22, scoped IAM policies, native S3 .tflock locking, and a toggleable NAT Gateway to hold idle dev costs at $0.",
+    tech: ["Terraform", "AWS VPC", "ALB", "EC2 ASG", "RDS MySQL 8.0", "S3", "SSM", "CloudWatch", "SNS", "GitHub Actions", "TFLint"],
+    github: "https://github.com/prathameshlonare/aws-three-tier-iac-stack",
+    live: "https://prathameshlonare.github.io/aws-three-tier-iac-stack/",
+    image: "/projects/aws-three-tier-iac-stack/01-alb-app-json-response.png",
+    outcome: "50 live AWS resources verified end to end and torn down to $0",
+    role: "Cloud Infra Engineer, solo build",
+    evidence: "GET /health 200 OK, rds_total_visits 1->5, S3 marker + 3/3 CW alarms OK",
+    failureLearned:
+      "Transient DNS drop stranded S3 remote state upload after apply; documented force-unlock + state push recovery in RCA.md",
+    impact: "HIGH",
+  },
+  {
     name: "DuoKart",
     year: "2026",
     category: "cloud",
