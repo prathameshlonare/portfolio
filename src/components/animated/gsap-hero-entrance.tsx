@@ -38,16 +38,6 @@ export function GsapHeroEntrance({ children }: GsapHeroEntranceProps) {
         duration: 0.6,
       })
         .from(
-          ".gsap-title",
-          {
-            opacity: 0,
-            y: 35,
-            duration: 0.8,
-            stagger: 0.15,
-          },
-          "-=0.3"
-        )
-        .from(
           ".gsap-tagline",
           {
             opacity: 0,

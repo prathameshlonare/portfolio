@@ -12,7 +12,7 @@ import { ScrollSection } from "@/components/animated/scroll-section";
 
 export default function Home() {
   return (
-    <GrainOverlay className="min-h-screen flex flex-col bg-[#FAFAFA] text-[#1A1A2E] overflow-x-hidden">
+    <GrainOverlay className="min-h-screen flex flex-col bg-[#FAFAFA] text-[#1A1A2E] overflow-x-clip">
       {/* Navigation Header */}
       <Navigation />
 

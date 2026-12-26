@@ -35,6 +35,7 @@
 
 html {
   overflow-x: hidden;
+  overflow-x: clip;
   scroll-behavior: auto;
   background-color: var(--background);
   background-image: radial-gradient(var(--foreground) 1px, transparent 1px);
@@ -46,6 +47,7 @@ body {
   font-family: var(--font-sans);
   line-height: 1.6;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Lenis smooth scroll — required helpers, no visual effect.
@@ -61,6 +63,55 @@ html.lenis, html.lenis body {
 }
 .lenis.lenis-stopped {
   overflow: hidden;
+}
+
+/* Sticky footer reveal: the opaque page sheet slides over the footer stuck
+   to the viewport bottom, casting a soft edge shadow while it lifts.
+   Height-gated (760px+) because the reveal only works when the footer fits
+   inside the viewport; shorter screens keep the normal in-flow footer.
+   Overflow ancestors use overflow-x: clip so position: sticky works. */
+@media (min-height: 760px) {
+  #main-content {
+    position: relative;
+    z-index: 1;
+    background: var(--background);
+  }
+  /* Sheet must span the full viewport width: on centered-column pages the
+     main box alone leaves uncovered gutters where the pinned footer shows
+     through from page load. */
+  #main-content::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    background: var(--background);
+    z-index: -1;
+  }
+  /* Bottom edge shadow only: a box-shadow on the sheet also casts visible
+     side shadows along centered columns for the whole scroll. */
+  #main-content::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 100vw;
+    height: 28px;
+    transform: translateX(-50%);
+    background: linear-gradient(to bottom, rgba(26, 26, 46, 0.16), transparent);
+    pointer-events: none;
+  }
+  footer.pagefoot {
+    position: sticky;
+    bottom: 0;
+    z-index: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #main-content { position: static; }
+  footer.pagefoot { position: static; }
 }
 
 

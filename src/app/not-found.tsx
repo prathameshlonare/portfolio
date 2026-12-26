@@ -10,7 +10,7 @@ import { AlertOctagon, ArrowLeft, Terminal } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <GrainOverlay className="min-h-screen flex flex-col bg-[#FAFAFA] text-[#1A1A2E] overflow-x-hidden">
+    <GrainOverlay className="min-h-screen flex flex-col bg-[#FAFAFA] text-[#1A1A2E] overflow-x-clip">
       <Navigation />
 
       <main id="main-content" className="flex-1 max-w-7xl mx-auto px-4 md:px-8 py-8 sm:py-12 flex flex-col justify-center items-center w-full my-auto">

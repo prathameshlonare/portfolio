@@ -23,13 +23,11 @@ function rememberSeen() {
 
 export function InitialLoader() {
   const [progress, setProgress] = useState(0);
-  const [status, setStatus] = useState("booting");
+  const [status, setStatus] = useState("starting");
   const [fading, setFading] = useState(false);
-  // Repeat visits skip the boot entirely. Initializer stays pure (no side
-  // effects); the mount effect below lifts the curtain when hidden starts true.
-  const [hidden, setHidden] = useState(
-    () => typeof window !== "undefined" && alreadySeen()
-  );
+  // Start false so the first client render matches the server HTML.
+  // The mount effect below checks sessionStorage and skips repeat visits.
+  const [hidden, setHidden] = useState(false);
   const markedRef = useRef(false);
 
   const finish = () => {
@@ -51,46 +49,91 @@ export function InitialLoader() {
       return;
     }
 
-    const timers: ReturnType<typeof setTimeout>[] = [];
+    // Repeat visit in this tab: skip the boot. Runs after mount only, so
+    // the first client render still matches the server HTML above.
+    if (alreadySeen()) {
+      const t = setTimeout(finish, 0);
+      return () => clearTimeout(t);
+    }
 
-    const bootSequence = [
-      { progress: 15, status: "loading modules", delay: 180 },
-      { progress: 35, status: "connecting to cloud", delay: 300 },
-      { progress: 55, status: "initializing terraform", delay: 250 },
-      { progress: 75, status: "syncing infrastructure", delay: 280 },
-      { progress: 90, status: "deploying portfolio", delay: 200 },
-      { progress: 100, status: "system ready", delay: 150 },
-    ];
+    // Real milestones only: each step completes when the browser reports
+    // the work finished (fonts, first paint, window load). No timers
+    // invent progress. On a fast connection this lifts almost instantly.
+    // Two-stage lift: fonts + page load gate the curtain. The globe is
+    // deliberately not a milestone: its chunk and first frame arrive on
+    // their own signal (spinner fallback, then pop-in), so slow networks
+    // show real text immediately instead of holding it behind the curtain.
+    const milestones = [
+      { id: "fonts", label: "fonts" },
+      { id: "load", label: "page load" },
+    ] as const;
+    type MilestoneId = (typeof milestones)[number]["id"];
 
-    let totalDelay = 80;
+    const done = new Set<MilestoneId>();
+    let cancelled = false;
+    let lifted = false;
+    let fadeTimer: ReturnType<typeof setTimeout> | undefined;
 
-    bootSequence.forEach((step) => {
-      totalDelay += step.delay;
-      const t = setTimeout(() => {
-        setProgress(step.progress);
-        setStatus(step.status);
-      }, totalDelay);
-      timers.push(t);
-    });
-
-    const tFade = setTimeout(() => {
+    const liftCurtain = () => {
+      if (cancelled || lifted) return;
+      lifted = true;
+      setStatus("ready");
       setFading(true);
-    }, totalDelay + 150);
-    timers.push(tFade);
+      // Content is already painted behind the curtain (final-frame gate
+      // in complete()). Intro actors start now and play through the fade;
+      // the curtain unmounts on transitionend. Timer is only a guard.
+      if (!markedRef.current) {
+        markedRef.current = true;
+        markIntroReady();
+      }
+      fadeTimer = setTimeout(finish, 700);
+    };
 
-    const tHide = setTimeout(() => {
-      finish();
-    }, totalDelay + 550);
-    timers.push(tHide);
+    const complete = (id: MilestoneId) => {
+      if (cancelled || done.has(id)) return;
+      done.add(id);
+      setProgress(Math.round((done.size / milestones.length) * 85));
+      const next = milestones.find((m) => !done.has(m.id));
+      setStatus(next ? `waiting for ${next.label}` : "painting final frame");
+      if (!next) {
+        // Two presented frames with everything rendered behind the
+        // curtain, then lift. rAF callbacks run before paint, so the
+        // second frame guarantees the first was presented.
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            if (cancelled) return;
+            setProgress(100);
+            liftCurtain();
+          })
+        );
+      }
+    };
 
-    // Safety fallback: force-hide after 2.8s
-    const tSafety = setTimeout(() => {
-      finish();
-    }, 2800);
-    timers.push(tSafety);
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(
+        () => complete("fonts"),
+        () => complete("fonts")
+      );
+    } else {
+      requestAnimationFrame(() => complete("fonts"));
+    }
+
+    const onLoad = () => complete("load");
+    if (document.readyState === "complete") {
+      requestAnimationFrame(onLoad);
+    } else {
+      window.addEventListener("load", onLoad, { once: true });
+    }
+
+    // Safety cap: lift even if a milestone never reports, so a stuck
+    // resource cannot trap the visitor behind the curtain.
+    const safetyTimer = setTimeout(liftCurtain, 3000);
 
     return () => {
-      timers.forEach(clearTimeout);
+      cancelled = true;
+      window.removeEventListener("load", onLoad);
+      if (fadeTimer) clearTimeout(fadeTimer);
+      if (safetyTimer) clearTimeout(safetyTimer);
     };
   }, [hidden]);
 
@@ -99,6 +142,9 @@ export function InitialLoader() {
   return (
     <div
       className="fixed inset-0 z-[300] bg-[#1A1A2E] flex flex-col items-center justify-center pointer-events-none"
+      onTransitionEnd={(e) => {
+        if (e.propertyName === "opacity") finish();
+      }}
       style={{
         opacity: fading ? 0 : 1,
         transform: fading ? "scale(0.96)" : "scale(1)",
@@ -130,10 +176,10 @@ export function InitialLoader() {
             </div>
             <div className="h-2 bg-[#1A1A2E] border border-[#FF6B35]/30 mt-3">
               <div
-                className="h-full bg-[#FF6B35]"
+                className="h-full w-full origin-left bg-[#FF6B35]"
                 style={{
-                  width: `${progress}%`,
-                  transition: "width 0.2s ease-out",
+                  transform: `scaleX(${progress / 100})`,
+                  transition: "transform 0.2s ease-out",
                 }}
               />
             </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Syne, Space_Mono } from "next/font/google";
 import "./globals.css";
 import { TransitionProvider } from "@/components/providers/transition-provider";
@@ -95,15 +96,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        {/* Cloudflare Web Analytics: token read from env so it can be rotated without a code push */}
-        {process.env.NEXT_PUBLIC_CF_BEACON_TOKEN && (
-          <script
-            defer
-            src="https://static.cloudflareinsights.com/beacon.min.js"
-            data-cf-beacon={`{"token": "${process.env.NEXT_PUBLIC_CF_BEACON_TOKEN}"}`}
-            crossOrigin="anonymous"
-          />
-        )}
+        {/* JSON-LD is structured data, not executable code: native script tag is correct here (next/script guide). */}
       </head>
       <body
         suppressHydrationWarning
@@ -116,6 +109,17 @@ export default function RootLayout({
         <SmoothScrollProvider>
           <TransitionProvider>{children}</TransitionProvider>
         </SmoothScrollProvider>
+        {/* Cloudflare Web Analytics via next/script: a raw script element in a
+            React component never executes on the client. Token comes from env
+            so it can be rotated without a code push. */}
+        {process.env.NEXT_PUBLIC_CF_BEACON_TOKEN && (
+          <Script
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            strategy="afterInteractive"
+            data-cf-beacon={`{"token": "${process.env.NEXT_PUBLIC_CF_BEACON_TOKEN}"}`}
+            crossOrigin="anonymous"
+          />
+        )}
         <AgentationProvider />
       </body>
     </html>
