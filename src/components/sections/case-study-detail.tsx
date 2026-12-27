@@ -3,7 +3,6 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { MonoLabel } from "@/components/anti-ux/mono-label";
 import { NeoCard } from "@/components/anti-ux/neo-card";
-import { NeoButton } from "@/components/anti-ux/neo-button";
 import { ExternalLink, CheckCircle, AlertTriangle, Cpu, Terminal, ArrowUpRight, X, ChevronLeft, ChevronRight, ChevronDown } from "lucide-react";
 import { GithubIcon } from "@/components/ui/brand-icons";
 
@@ -198,6 +197,33 @@ export function CaseStudyDetail({
                   </li>
                 ))}
               </ul>
+              {/* Verify row: claims link to the running demo and source,
+                  right where the visitor reads the outcome. */}
+              {(githubUrl || liveUrl) && (
+                <div className="mt-3 flex flex-wrap items-center gap-2 border-t-2 border-dashed border-[#1A1A2E]/25 pt-3">
+                  <span className="font-mono text-[10px] font-black text-zinc-600">VERIFY:</span>
+                  {liveUrl && (
+                    <a
+                      href={liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 border-2 border-[#1A1A2E] bg-[#FF6B35] px-2.5 py-1.5 font-mono text-[11px] font-bold text-white shadow-[2px_2px_0px_#1A1A2E] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6B35]"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" /> LIVE DEMO <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                  {githubUrl && (
+                    <a
+                      href={githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 border-2 border-[#1A1A2E] bg-white px-2.5 py-1.5 font-mono text-[11px] font-bold text-[#1A1A2E] shadow-[2px_2px_0px_#1A1A2E] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6B35]"
+                    >
+                      <GithubIcon className="w-3.5 h-3.5" /> SOURCE CODE
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -247,23 +273,6 @@ export function CaseStudyDetail({
           ))}
         </div>
 
-        {/* Links CTAs */}
-        <div className="flex flex-wrap gap-3 sm:gap-4 pt-2">
-          {githubUrl && (
-            <a href={githubUrl} target="_blank" rel="noopener noreferrer">
-              <NeoButton variant="secondary" className="font-mono text-xs min-h-[44px]">
-                <GithubIcon className="w-4 h-4" /> [inspect_source_code]
-              </NeoButton>
-            </a>
-          )}
-          {liveUrl && (
-            <a href={liveUrl} target="_blank" rel="noopener noreferrer">
-              <NeoButton variant="primary" className="font-mono text-xs min-h-[44px]">
-                <ExternalLink className="w-4 h-4" /> [view_live_demo] <ArrowUpRight className="w-3.5 h-3.5" />
-              </NeoButton>
-            </a>
-          )}
-        </div>
       </NeoCard>
 
       {/* Lightbox Modal */}

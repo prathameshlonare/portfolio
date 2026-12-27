@@ -93,7 +93,33 @@ export function Footer() {
     window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   };
 
+  const sentinelRef = useRef<HTMLDivElement>(null);
+
+  // Sheet shadow only while the footer is behind the sheet (reveal zone).
+  // The sentinel sits in flow between main and footer, so unlike the
+  // sticky footer itself its position is the natural trigger point.
+  useEffect(() => {
+    const sentinel = sentinelRef.current;
+    if (!sentinel) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        document.documentElement.classList.toggle(
+          "footer-reveal-shadow",
+          entry.isIntersecting
+        );
+      },
+      { rootMargin: "0px" }
+    );
+    io.observe(sentinel);
+    return () => {
+      io.disconnect();
+      document.documentElement.classList.remove("footer-reveal-shadow");
+    };
+  }, []);
+
   return (
+    <>
+      <div ref={sentinelRef} aria-hidden="true" className="h-px w-full" />
     <footer
       aria-label="Site footer"
       className="pagefoot mt-12 md:mt-16 overflow-hidden bg-[#1A1A2E] text-white border-t-4 border-[#FF6B35]"
@@ -281,5 +307,6 @@ export function Footer() {
       </div>
       <div className="h-1 bg-[#FF6B35]" aria-hidden="true" />
     </footer>
+    </>
   );
 }
