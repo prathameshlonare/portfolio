@@ -1,5 +1,5 @@
 import { projects } from "@/lib/projects";
-import { MonoLabel } from "@/components/anti-ux/mono-label";
+import { SecHead } from "@/components/anti-ux/sec-head";
 import { NeoCard } from "@/components/anti-ux/neo-card";
 import { NeoButton } from "@/components/anti-ux/neo-button";
 import { ExternalLink, ArrowUpRight } from "lucide-react";
@@ -8,11 +8,11 @@ import { TransitionLink } from "@/components/layout/transition-link";
 
 export function FeaturedWorkPreview() {
   return (
-    <section id="work" className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-16">
+    <section id="work" className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 scroll-mt-24">
+      <SecHead index="04" label="WORK: SELECTED CASE STUDIES" />
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 md:mb-12 gap-3 md:gap-4">
         <div>
-          <MonoLabel className="text-[#FF6B35]">SELECTED CASE STUDIES & PROJECTS</MonoLabel>
-          <h2 className="text-2xl md:text-3xl lg:text-5xl font-black text-[#1A1A2E] tracking-tight mt-1">
+          <h2 className="text-2xl md:text-3xl lg:text-5xl font-black text-[#1A1A2E] tracking-tight">
             INFRASTRUCTURE IN ACTION
           </h2>
         </div>
@@ -27,6 +27,7 @@ export function FeaturedWorkPreview() {
         {projects.map((project, idx) => (
           <NeoCard
             key={project.name}
+            data-stagger-item
             variant={idx % 2 === 0 ? "orange" : "purple"}
             className={`flex flex-col h-full ${idx === 0 && projects.length % 2 === 1 ? "md:col-span-2" : ""}`}
           >
@@ -35,7 +36,7 @@ export function FeaturedWorkPreview() {
                 0{idx + 1} / {project.name.toUpperCase()} &middot; {project.year}
               </span>
               {project.impact && (
-                <span className="font-mono text-[10px] font-bold text-white bg-[#FF6B35] border-2 border-[#1A1A2E] px-2 py-0.5 shrink-0">
+                <span className="font-mono text-[10px] font-bold text-[#1A1A2E] bg-[#FF6B35] border-2 border-[#1A1A2E] px-2 py-0.5 shrink-0">
                   IMPACT {project.impact}
                 </span>
               )}
@@ -50,7 +51,8 @@ export function FeaturedWorkPreview() {
                 <img
                   src={project.image}
                   alt={`${project.name} Architecture / Screenshot`}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]"
                 />
               </div>
             )}

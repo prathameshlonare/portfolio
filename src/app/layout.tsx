@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Syne, Space_Mono } from "next/font/google";
+import { Syne, Space_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { TransitionProvider } from "@/components/providers/transition-provider";
 import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provider";
@@ -18,6 +18,13 @@ const spaceMono = Space_Mono({
   subsets: ["latin"],
   variable: "--font-space-mono",
   weight: ["400", "700"],
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -89,7 +96,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`antialiased ${syne.variable} ${spaceMono.variable}`}
+      className={`antialiased ${syne.variable} ${spaceMono.variable} ${inter.variable}`}
     >
       <head>
         <script

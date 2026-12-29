@@ -12,7 +12,7 @@
   --border: #E5E7EB;
 
   /* Type scale — brand register, fluid clamp, ≥1.25 ratio */
-  --text-hero: clamp(1.5rem, 3.8vw, 3.25rem);       /* 24px–52px  responsive hero display */
+  --text-hero: clamp(2.25rem, 4.8vw, 4.25rem);       /* 36px-68px  responsive hero display */
   --text-page: clamp(2.5rem, 5vw, 4.5rem);         /* 40px–72px  page banners */
   --text-section: clamp(1.75rem, 3vw, 2.5rem);     /* 28px–40px  section heads */
   --text-body: 1rem;                                /* 16px body */
@@ -29,7 +29,8 @@
   --color-surface: var(--surface);
   --color-muted: var(--muted);
   --color-border: var(--border);
-  --font-sans: var(--font-syne), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-syne), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: var(--font-space-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -48,6 +49,11 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
   overflow-x: clip;
+}
+
+h1, h2, h3, .viewport-type {
+  font-family: var(--font-display);
+  text-wrap: balance;
 }
 
 /* Lenis smooth scroll — required helpers, no visual effect.

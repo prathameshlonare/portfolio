@@ -2,11 +2,11 @@ import { CheckCircle2 } from "lucide-react";
 
 export function QuoteSection() {
   return (
-    <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-6 md:py-10">
+    <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
       <div className="border-l-3 md:border-l-4 border-[#FF6B35] pl-4 md:pl-6 flex flex-col gap-3 md:gap-4 max-w-3xl">
         <blockquote className="text-base sm:text-lg md:text-xl font-bold text-[#1A1A2E] leading-relaxed">
           &ldquo;Good infrastructure is invisible:{" "}
-          <span className="bg-[#FF6B35] text-white px-1.5 py-0.5 border border-[#1A1A2E] inline-block mt-1 sm:mt-0">
+          <span className="bg-[#FF6B35] text-[#1A1A2E] px-1.5 py-0.5 border border-[#1A1A2E] inline-block mt-1 sm:mt-0">
             version-controlled, reproducible, and least-privilege by default.
           </span>
           &rdquo;

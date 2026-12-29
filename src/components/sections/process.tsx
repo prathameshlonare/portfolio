@@ -29,7 +29,7 @@ const STEPS = [
 
 export function Process() {
   return (
-    <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-6 md:py-10">
+    <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
       <SecHead index="03" label="PROCESS: HOW I WORK" />
 
       <div className="grid grid-cols-[64px_1fr] md:grid-cols-[90px_1fr] gap-3 md:gap-4 bg-white text-[#1A1A2E] border-2 border-[#1A1A2E] shadow-[4px_4px_0px_#FF6B35] md:shadow-[6px_6px_0px_#FF6B35] p-4 md:p-5 mb-3 md:mb-4">

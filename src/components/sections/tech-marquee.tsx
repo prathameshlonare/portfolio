@@ -27,7 +27,7 @@ export function TechMarquee() {
           return (
             <div
               key={item.name}
-              className="flex items-center gap-2 md:gap-3 px-3 md:px-5 py-2 md:py-3 border-2 border-[#1A1A2E] bg-white shadow-[4px_4px_0px_#1A1A2E] transition-transform cursor-pointer hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-[2px] active:translate-y-[2px]"
+              className="flex items-center gap-2 md:gap-3 px-3 md:px-5 py-2 md:py-3 border-2 border-[#1A1A2E] bg-white shadow-[4px_4px_0px_#1A1A2E]"
             >
               <div className="w-6 h-6 md:w-8 md:h-8 rounded-none bg-[#FAFAFA] border border-[#1A1A2E] flex items-center justify-center text-[#FF6B35]">
                 <IconComponent className="w-3 h-3 md:w-4 md:h-4" />
@@ -36,7 +36,7 @@ export function TechMarquee() {
                 <span className="font-mono font-extrabold text-xs md:text-sm text-[#1A1A2E]">
                   {item.name}
                 </span>
-                <span className="font-mono text-[9px] md:text-[10px] text-zinc-500 font-bold uppercase">
+                <span className="font-mono text-[11px] text-zinc-500 font-bold uppercase">
                   {item.category}
                 </span>
               </div>

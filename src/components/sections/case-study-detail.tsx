@@ -1,6 +1,7 @@
 "use client";
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
+import { AnimatePresence, motion } from "motion/react";
 import { MonoLabel } from "@/components/anti-ux/mono-label";
 import { NeoCard } from "@/components/anti-ux/neo-card";
 import { ExternalLink, CheckCircle, AlertTriangle, Cpu, Terminal, ArrowUpRight, X, ChevronLeft, ChevronRight, ChevronDown } from "lucide-react";
@@ -115,7 +116,7 @@ export function CaseStudyDetail({
               onClick={() => setShowImages(!showImages)}
               className="w-full flex items-center justify-between p-3 cursor-pointer min-h-[44px]"
             >
-              <MonoLabel className="text-[#FF6B35]">SCREENSHOTS & DIAGRAMS ({images.length})</MonoLabel>
+              <MonoLabel className="text-[#C2410C]">SCREENSHOTS & DIAGRAMS ({images.length})</MonoLabel>
               <ChevronDown className={`w-5 h-5 text-[#1A1A2E] transition-transform ${showImages ? "rotate-180" : ""}`} />
             </button>
             {showImages && (
@@ -276,56 +277,69 @@ export function CaseStudyDetail({
       </NeoCard>
 
       {/* Lightbox Modal */}
-      {lightboxIndex !== null && typeof document !== "undefined" && document.body && createPortal(
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Image preview: ${images[lightboxIndex]?.alt || "Case study image"}`}
-          className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center"
-          onClick={closeLightbox}
-        >
-          {/* Prev arrow: left side (first focusable) */}
-          <button
-            data-lightbox-focusable
-            onClick={(e) => { e.stopPropagation(); prevImage(); }}
-            className="absolute left-2 md:left-6 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center text-white/80 hover:text-white z-10"
-            aria-label="Previous image"
-          >
-            <ChevronLeft className="w-10 h-10" />
-          </button>
+      {typeof document !== "undefined" && document.body && createPortal(
+        <AnimatePresence>
+          {lightboxIndex !== null && (
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={`Image preview: ${images[lightboxIndex]?.alt || "Case study image"}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+              className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center"
+              onClick={closeLightbox}
+            >
+              {/* Prev arrow: left side (first focusable) */}
+              <button
+                data-lightbox-focusable
+                onClick={(e) => { e.stopPropagation(); prevImage(); }}
+                className="absolute left-2 md:left-6 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center text-white/80 hover:text-white active:scale-95 transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] z-10"
+                aria-label="Previous image"
+              >
+                <ChevronLeft className="w-10 h-10" />
+              </button>
 
-          <img
-            src={images[lightboxIndex].src}
-            alt={images[lightboxIndex].alt}
-            className="max-w-[92vw] md:max-w-[85vw] max-h-[75vh] md:max-h-[85vh] object-contain border-2 border-[#1A1A2E]"
-            onClick={(e) => e.stopPropagation()}
-          />
+              <motion.img
+                key={images[lightboxIndex].src}
+                src={images[lightboxIndex].src}
+                alt={images[lightboxIndex].alt}
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ type: "spring", duration: 0.35, bounce: 0.12 }}
+                className="max-w-[92vw] md:max-w-[85vw] max-h-[75vh] md:max-h-[85vh] object-contain border-2 border-[#1A1A2E] origin-center"
+                onClick={(e) => e.stopPropagation()}
+              />
 
-          {/* Next arrow: right side */}
-          <button
-            data-lightbox-focusable
-            onClick={(e) => { e.stopPropagation(); nextImage(); }}
-            className="absolute right-2 md:right-6 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center text-white/80 hover:text-white z-10"
-            aria-label="Next image"
-          >
-            <ChevronRight className="w-10 h-10" />
-          </button>
+              {/* Next arrow: right side */}
+              <button
+                data-lightbox-focusable
+                onClick={(e) => { e.stopPropagation(); nextImage(); }}
+                className="absolute right-2 md:right-6 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center text-white/80 hover:text-white active:scale-95 transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] z-10"
+                aria-label="Next image"
+              >
+                <ChevronRight className="w-10 h-10" />
+              </button>
 
-          {/* Close button: receives initial focus, last in trap cycle */}
-          <button
-            ref={closeButtonRef}
-            data-lightbox-focusable
-            onClick={closeLightbox}
-            className="absolute top-4 right-4 md:top-6 md:right-6 w-12 h-12 flex items-center justify-center text-white/80 hover:text-white z-10"
-            aria-label="Close lightbox"
-          >
-            <X className="w-7 h-7 md:w-8 md:h-8" />
-          </button>
+              {/* Close button: receives initial focus, last in trap cycle */}
+              <button
+                ref={closeButtonRef}
+                data-lightbox-focusable
+                onClick={closeLightbox}
+                className="absolute top-4 right-4 md:top-6 md:right-6 w-12 h-12 flex items-center justify-center text-white/80 hover:text-white active:scale-95 transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] z-10"
+                aria-label="Close lightbox"
+              >
+                <X className="w-7 h-7 md:w-8 md:h-8" />
+              </button>
 
-          <div className="absolute bottom-4 text-white/70 font-mono text-sm">
-            {lightboxIndex + 1} / {images.length}
-          </div>
-        </div>,
+              <div className="absolute bottom-4 text-white/70 font-mono text-sm">
+                {lightboxIndex + 1} / {images.length}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>,
         document.body
       )}
     </div>

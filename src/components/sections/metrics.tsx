@@ -6,7 +6,7 @@ import { Zap, Boxes, Timer } from "lucide-react";
 
 export function Metrics() {
   return (
-    <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-12">
+    <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
       <SecHead index="02" label="OUTCOMES: DELTAS, NOT VANITY" />
       <div className="bg-white border-3 border-[#1A1A2E] shadow-[4px_4px_0px_#1A1A2E] sm:shadow-[6px_6px_0px_#1A1A2E] md:shadow-[8px_8px_0px_#1A1A2E] p-3 sm:p-4 md:p-6 lg:p-8">
 
@@ -16,13 +16,13 @@ export function Metrics() {
             <div>
               <div className="flex items-center gap-1.5 sm:gap-2 mb-1 sm:mb-1.5 md:mb-2 text-zinc-600">
                 <Zap className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 text-[#FF6B35] shrink-0" />
-                <MonoLabel className="text-[8px] sm:text-[9px] md:text-[11px] truncate">LAMBDA HANDLERS</MonoLabel>
+                <MonoLabel className="text-[11px] truncate">LAMBDA HANDLERS</MonoLabel>
               </div>
               <div className="text-xl sm:text-2xl md:text-[var(--text-section)] font-black text-[#1A1A2E] leading-tight py-0.5 sm:py-1">
                 <NumberTicker value={41} />
               </div>
             </div>
-            <p className="font-mono text-[9px] sm:text-[10px] md:text-xs text-zinc-600 mt-1 md:mt-2 font-medium leading-tight">
+            <p className="font-mono text-[11px] md:text-xs text-zinc-600 mt-1 md:mt-2 font-medium leading-tight">
               Counted across 3 projects
             </p>
           </div>
@@ -32,13 +32,13 @@ export function Metrics() {
             <div>
               <div className="flex items-center gap-1.5 sm:gap-2 mb-1 sm:mb-1.5 md:mb-2 text-zinc-600">
                 <Boxes className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 text-[#7C3AED] shrink-0" />
-                <MonoLabel className="text-[8px] sm:text-[9px] md:text-[11px] truncate">PRODUCTION STACKS</MonoLabel>
+                <MonoLabel className="text-[11px] truncate">PRODUCTION STACKS</MonoLabel>
               </div>
               <div className="text-xl sm:text-2xl md:text-[var(--text-section)] font-black text-[#1A1A2E] leading-tight py-0.5 sm:py-1">
                 <NumberTicker value={4} />
               </div>
             </div>
-            <p className="font-mono text-[9px] sm:text-[10px] md:text-xs text-zinc-600 mt-1 md:mt-2 font-medium leading-tight">
+            <p className="font-mono text-[11px] md:text-xs text-zinc-600 mt-1 md:mt-2 font-medium leading-tight">
               3-Tier Terraform, DuoKart, Dorm-Dish, Voting. All IaC
             </p>
           </div>
@@ -48,7 +48,7 @@ export function Metrics() {
             <div>
               <div className="flex items-center gap-1.5 sm:gap-2 mb-1 sm:mb-1.5 md:mb-2 text-zinc-600">
                 <Timer className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 text-[#FF6B35] shrink-0" />
-                <MonoLabel className="text-[8px] sm:text-[9px] md:text-[11px] truncate">DEPLOY TIME</MonoLabel>
+                <MonoLabel className="text-[11px] truncate">DEPLOY TIME</MonoLabel>
               </div>
               <div className="text-lg sm:text-2xl md:text-[var(--text-section)] font-black text-[#1A1A2E] flex items-center gap-1 sm:gap-1.5 leading-tight py-0.5 sm:py-1">
                 <span>12m</span>
@@ -56,7 +56,7 @@ export function Metrics() {
                 <span>3m</span>
               </div>
             </div>
-            <p className="font-mono text-[9px] sm:text-[10px] md:text-xs text-zinc-600 mt-1 md:mt-2 font-medium leading-tight">
+            <p className="font-mono text-[11px] md:text-xs text-zinc-600 mt-1 md:mt-2 font-medium leading-tight">
               Cut via GitHub Actions caching on the voting-system pipeline
             </p>
           </div>

@@ -11,10 +11,10 @@ const POLL_MS = 30000;
 /* Mobile-first: base classes are the 360px design.
    sm:/lg: prefixes only upgrade — nothing is squeezed down. */
 const headCls =
-  "font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-500 mb-1 whitespace-nowrap sm:text-[11px] sm:tracking-[0.2em]";
+  "font-mono text-[11px] uppercase tracking-[0.15em] text-zinc-400 mb-1 whitespace-nowrap sm:tracking-[0.2em]";
 const linkCls =
   "block py-2.5 text-[15px] font-medium text-zinc-200 hover:text-[#FF6B35] active:text-[#FF6B35] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6B35] sm:py-1.5 sm:text-sm";
-const numCls = "font-mono text-[10px] text-[#FF6B35] mr-2.5";
+const numCls = "font-mono text-[11px] text-[#FF6B35] mr-2.5";
 
 async function fetchStatus(signal?: AbortSignal) {
   const res = await fetch(CLOUDFLARE_WORKER_URL, { signal });
@@ -129,9 +129,9 @@ export function Footer() {
         backgroundSize: "18px 18px",
       }}
     >
-      <div className="w-full max-w-7xl mx-auto px-5 sm:px-6 md:px-8">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
         {/* Telemetry strip — wraps to two rows on mobile, one row on desktop */}
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b-2 border-white/15 py-3 font-mono text-[10px] font-bold uppercase tracking-[0.15em]">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b-2 border-white/15 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.15em]">
           <span className="text-[#FF6B35]">{"/// END OF TRANSMISSION"}</span>
           <span className="hidden text-zinc-400 sm:inline">AKOT 20.70N 77.06E · IST</span>
           <span
@@ -267,15 +267,15 @@ export function Footer() {
 
         {/* Giant brand hit — stamps stacked clear of each other on mobile */}
         <div className="relative" aria-hidden="true">
-          <span className="absolute left-0 top-0 z-10 hidden font-mono text-[10px] font-bold bg-white text-[#1A1A2E] border-2 border-white shadow-[2px_2px_0px_#FF6B35] px-2 py-0.5 sm:block">
+          <span className="absolute left-0 top-0 z-10 hidden font-mono text-[11px] font-bold bg-white text-[#1A1A2E] border-2 border-white shadow-[2px_2px_0px_#FF6B35] px-2 py-0.5 sm:block">
             SCROLL END: YOU MADE IT
           </span>
-          <span className="absolute right-0 top-2 z-10 hidden rotate-6 font-mono text-[11px] font-bold bg-[#FF6B35] text-white border-2 border-white shadow-[3px_3px_0px_rgba(255,255,255,0.25)] px-3 py-1.5 sm:block">
+          <span className="absolute right-0 top-2 z-10 hidden rotate-6 font-mono text-[11px] font-bold bg-[#FF6B35] text-[#1A1A2E] border-2 border-white shadow-[3px_3px_0px_rgba(255,255,255,0.25)] px-3 py-1.5 sm:block">
             OPEN TO WORK
           </span>
           <div
             ref={nameRef}
-            className="font-sans font-black whitespace-nowrap select-none text-[#FAFAFA] leading-[0.84] tracking-[-0.03em] text-[10vw] sm:text-[clamp(4rem,14vw,13.75rem)] h-auto overflow-visible sm:h-[0.62em] sm:overflow-hidden"
+            className="font-display font-black whitespace-nowrap select-none text-[#FAFAFA] leading-[0.84] tracking-[-0.03em] text-[10vw] sm:text-[clamp(4rem,14vw,13.75rem)] h-auto overflow-visible sm:h-[0.62em] sm:overflow-hidden"
           >
             <span style={{ textShadow: "0.05em 0.05em 0 #FF6B35" }}>PRATHAMESH</span>
           </div>
@@ -285,7 +285,7 @@ export function Footer() {
         <div className="flex flex-col gap-3 border-t-2 border-white/15 py-5 font-mono text-[11px] sm:flex-row sm:items-center sm:justify-between">
           <span className="font-bold text-zinc-300">
             © {currentYear} Prathamesh Lonare
-            <span className="text-zinc-500">
+            <span className="text-zinc-400">
               {" "}— boring and predictable deploys
             </span>
             {" · "}
@@ -299,7 +299,7 @@ export function Footer() {
           <button
             type="button"
             onClick={scrollTop}
-            className="inline-flex min-h-[48px] shrink-0 self-end items-center justify-center sm:self-auto gap-1.5 border-2 border-[#FAFAFA] bg-[#FF6B35] px-3 py-2 font-bold text-white shadow-[2px_2px_0px_rgba(250,250,250,0.35)] hover:bg-[#FAFAFA] hover:text-[#1A1A2E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6B35] transition-colors sm:px-4"
+            className="inline-flex min-h-[48px] shrink-0 self-end items-center justify-center sm:self-auto gap-1.5 border-2 border-[#FAFAFA] bg-[#FF6B35] px-3 py-2 font-bold text-[#1A1A2E] shadow-[2px_2px_0px_rgba(250,250,250,0.35)] hover:bg-[#FAFAFA] hover:text-[#1A1A2E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6B35] transition-colors sm:px-4"
           >
             <ArrowUp className="w-4 h-4" /> BACK TO TOP
           </button>

@@ -41,7 +41,7 @@ export const cloudProjects: ProjectItem[] = [
     tech: ["CloudFormation", "VPC", "ALB", "Auto Scaling", "RDS MySQL", "SQS", "Lambda", "DynamoDB", "CloudWatch", "Python"],
     github: "https://github.com/prathameshlonare/duokart",
     live: "https://prathameshlonare.github.io/duokart/",
-    image: "/projects/duokart/architecture.png",
+    image: "/projects/duokart/architecture.webp",
     outcome: "Survived a kill-1-EC2 drill with zero dropped responses",
     role: "Cloud Infra Engineer, team of 2",
     evidence: "ASG auto-healed in 3.5 min, DLQ redrive after 3 failures",

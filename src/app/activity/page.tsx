@@ -2,6 +2,7 @@ import { GrainOverlay } from "@/components/anti-ux/grain-overlay";
 import { Navigation } from "@/components/layout/navigation";
 import { ViewportType } from "@/components/anti-ux/viewport-type";
 import { MonoLabel } from "@/components/anti-ux/mono-label";
+import { SecHead } from "@/components/anti-ux/sec-head";
 import { NeoCard } from "@/components/anti-ux/neo-card";
 import { Footer } from "@/components/layout/footer";
 import { getActivitySnapshot } from "@/lib/activity";
@@ -24,7 +25,7 @@ export default async function ActivityPage() {
       <Navigation />
       <main id="main-content" className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-6 md:py-8 w-full">
         <div className="border-b-3 border-[#1A1A2E] pb-6 md:pb-8 mb-8 md:mb-12">
-          <MonoLabel className="text-[#FF6B35] font-bold">
+          <MonoLabel className="text-[#C2410C] font-bold">
             PROOF OF WORK · GITHUB SNAPSHOT
           </MonoLabel>
           <ViewportType as="h1" className="text-[var(--text-page)] font-black mt-2">
@@ -39,9 +40,7 @@ export default async function ActivityPage() {
           </p>
         </div>
 
-        <h2 className="font-mono text-xs font-bold tracking-[0.15em] text-zinc-500 mb-4">
-          01 / PIPELINE STATUS (7-DAY PASS RATE)
-        </h2>
+        <SecHead as="h2" index="01" label="PIPELINE STATUS (7-DAY PASS RATE)" />
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 mb-8 md:mb-12">
           {snapshot.repos.map((repo) => (
             <NeoCard key={repo.slug} variant="orange" className="flex flex-col">
@@ -82,9 +81,7 @@ export default async function ActivityPage() {
           ))}
         </div>
 
-        <h2 className="font-mono text-xs font-bold tracking-[0.15em] text-zinc-500 mb-4">
-          02 / RECENT COMMITS
-        </h2>
+        <SecHead as="h2" index="02" label="RECENT COMMITS" />
         {hasCommits ? (
         <ul className="flex flex-col gap-3 mb-8 md:mb-12">
           {snapshot.repos.flatMap((repo) =>

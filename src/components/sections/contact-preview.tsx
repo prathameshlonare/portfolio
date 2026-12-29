@@ -10,7 +10,7 @@ export function ContactPreview() {
   const mailtoHref = `mailto:${EMAIL}?subject=${encodeURIComponent(MAILTO_SUBJECT)}&body=${encodeURIComponent(MAILTO_BODY)}`;
 
   return (
-    <section id="contact" className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-16">
+    <section id="contact" className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 scroll-mt-24">
       <div className="bg-white border-3 border-[#1A1A2E] shadow-[6px_6px_0px_#FF6B35] md:shadow-[8px_8px_0px_#FF6B35] p-4 md:p-6 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-center">
         {/* Left Info */}
         <div className="lg:col-span-6 flex flex-col gap-4 md:gap-6">

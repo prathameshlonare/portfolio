@@ -1,16 +1,23 @@
 /* Neo-Brutalist & Anti-UX Design System CSS */
 
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
 /* Neo-brutalist card: thick border, sharp corners, hard offset shadow */
 .neo-card {
   border: 3px solid #1A1A2E;
   border-radius: 0;
   box-shadow: 6px 6px 0 #1A1A2E;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
   background-color: #FFFFFF;
 }
 
 .neo-card:hover {
   transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 #1A1A2E;
 }
 
 /* Neo-brutalist button: interactive physical button with hard shadow */
@@ -22,21 +29,35 @@
   border: 3px solid #1A1A2E;
   border-radius: 0;
   background-color: #FF6B35;
-  color: #FFFFFF;
+  color: #1A1A2E;
   font-weight: 700;
   padding: 0.75rem 1.5rem;
   box-shadow: 4px 4px 0 #1A1A2E;
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  transition: transform 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
   cursor: pointer;
   user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.neo-btn:hover {
+.neo-btn[data-spring="true"] {
+  transition: box-shadow 140ms var(--ease-out);
+}
+
+.neo-btn:not([data-spring="true"]):hover {
   transform: translate(-2px, -2px);
 }
 
+.neo-btn:hover {
+  box-shadow: 6px 6px 0 #1A1A2E;
+}
+
+.neo-btn:not([data-spring="true"]):active {
+  transform: translate(2px, 2px) scale(0.97);
+}
+
 .neo-btn:active {
-  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #1A1A2E;
 }
 
 .neo-btn-secondary {
@@ -46,6 +67,11 @@
 
 .neo-btn-secondary:hover {
   /* foreground pop only — no bg change */
+}
+
+.neo-btn-purple {
+  background-color: #7C3AED;
+  color: #FFFFFF;
 }
 
 /* Hard shadow utility class */
@@ -144,15 +170,22 @@
   }
   .neo-card:hover {
     transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 #1A1A2E;
   }
   .neo-btn {
     box-shadow: 2px 2px 0 #1A1A2E;
   }
-  .neo-btn:hover {
+  .neo-btn:not([data-spring="true"]):hover {
     transform: translate(-2px, -2px);
   }
+  .neo-btn:hover {
+    box-shadow: 4px 4px 0 #1A1A2E;
+  }
+  .neo-btn:not([data-spring="true"]):active {
+    transform: translate(2px, 2px) scale(0.97);
+  }
   .neo-btn:active {
-    transform: translate(2px, 2px);
+    box-shadow: 0px 0px 0 #1A1A2E;
   }
   .hard-shadow {
     box-shadow: 3px 3px 0 #1A1A2E;

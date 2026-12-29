@@ -17,18 +17,18 @@ export default function Home() {
       <Navigation />
 
       {/* Main Content Sections — breathing room between sections */}
-      <main id="main-content" className="flex-1 flex flex-col gap-12 md:gap-16 lg:gap-24">
+      <main id="main-content" className="flex-1 flex flex-col gap-14 md:gap-20">
         <Hero />
         <ScrollSection>
           <Metrics />
         </ScrollSection>
-        <ScrollSection direction="left">
+        <ScrollSection>
           <TechMarquee />
         </ScrollSection>
         <ScrollSection>
           <Process />
         </ScrollSection>
-        <ScrollSection direction="right">
+        <ScrollSection>
           <QuoteSection />
         </ScrollSection>
         <ScrollSection stagger>

@@ -193,7 +193,7 @@ export default function StackPage() {
       <main id="main-content" className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-6 md:py-8 w-full">
         {/* Page Banner */}
         <div className="border-b-3 border-[#1A1A2E] pb-6 md:pb-8 mb-8 md:mb-12">
-          <MonoLabel className="text-[#FF6B35] font-bold">TOOLS & INFRASTRUCTURE MATRIX</MonoLabel>
+          <MonoLabel className="text-[#C2410C] font-bold">TOOLS & INFRASTRUCTURE MATRIX</MonoLabel>
           <ViewportType as="h1" className="text-[var(--text-page)] font-black mt-2">
             TECH <span className="text-[#FF6B35]">STACK</span>
           </ViewportType>

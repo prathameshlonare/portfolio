@@ -26,7 +26,7 @@ export default function AboutPage() {
       <main id="main-content" className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-6 md:py-8 w-full">
         {/* Page Banner */}
         <div className="border-b-3 border-[#1A1A2E] pb-6 md:pb-8 mb-8 md:mb-12">
-          <MonoLabel className="text-[#FF6B35] font-bold">CLOUD & DEVOPS SYSTEMS ENGINEER</MonoLabel>
+          <MonoLabel className="text-[#C2410C] font-bold">CLOUD & DEVOPS SYSTEMS ENGINEER</MonoLabel>
           <ViewportType as="h1" className="text-[var(--text-page)] font-black mt-2">
             ABOUT <span className="text-[#FF6B35]">PRATHAMESH</span>
           </ViewportType>
@@ -114,7 +114,7 @@ export default function AboutPage() {
 
         {/* 3 Core Principles */}
         <section className="my-10 sm:my-12 md:my-16">
-          <MonoLabel className="text-[#FF6B35] mb-4 block">HOW I THINK: 3 CORE PRINCIPLES</MonoLabel>
+          <MonoLabel className="text-[#C2410C] mb-4 block">HOW I THINK: 3 CORE PRINCIPLES</MonoLabel>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8">
             <NeoCard variant="orange">
               <div className="w-10 h-10 bg-[#FF6B35] text-white border-2 border-[#1A1A2E] shadow-[2px_2px_0px_#1A1A2E] flex items-center justify-center font-mono font-black text-lg mb-4">

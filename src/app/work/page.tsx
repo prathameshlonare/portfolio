@@ -78,8 +78,8 @@ const CLOUD_CASE_STUDIES = [
     githubUrl: "https://github.com/prathameshlonare/duokart",
     liveUrl: "https://prathameshlonare.github.io/duokart/",
     images: [
-      { src: "/projects/duokart/architecture.png", alt: "DuoKart 6-tier AWS system architecture diagram" },
-      { src: "/projects/duokart/self-heal.png", alt: "Kill-1-EC2 fault injection self-healing verification" },
+      { src: "/projects/duokart/architecture.webp", alt: "DuoKart 6-tier AWS system architecture diagram" },
+      { src: "/projects/duokart/self-heal.webp", alt: "Kill-1-EC2 fault injection self-healing verification" },
       { src: "/projects/duokart/dashboard.png", alt: "CloudWatch operational monitoring dashboard" },
       { src: "/projects/duokart/banner.jpg", alt: "DuoKart project overview banner" },
     ],
@@ -259,7 +259,7 @@ export default function WorkPage() {
       <main id="main-content" className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-6 md:py-8 w-full">
         {/* Page Banner */}
         <div className="border-b-3 border-[#1A1A2E] pb-6 md:pb-8 mb-8 md:mb-12">
-          <MonoLabel className="text-[#FF6B35] font-bold">CASE STUDIES & SYSTEMS ARCHITECTURE</MonoLabel>
+          <MonoLabel className="text-[#C2410C] font-bold">CASE STUDIES & SYSTEMS ARCHITECTURE</MonoLabel>
           <ViewportType as="h1" className="text-[var(--text-page)] font-black mt-2">
             DEVOPS WORK <span className="text-[#FF6B35]">&</span> CASE STUDIES
           </ViewportType>
@@ -281,7 +281,7 @@ export default function WorkPage() {
         {/* Engineering Practice Lab Section */}
         <div className="mt-14 md:mt-20 pt-8 md:pt-12 border-t-3 border-[#1A1A2E]">
           <div className="mb-6 md:mb-8">
-            <MonoLabel className="text-[#FF6B35]">CONTINUOUS SYSTEMS DISCIPLINE</MonoLabel>
+            <MonoLabel className="text-[#C2410C]">CONTINUOUS SYSTEMS DISCIPLINE</MonoLabel>
             <h2 className="text-xl md:text-2xl lg:text-3xl font-black text-[#1A1A2E] tracking-tight mt-1">
               ENGINEERING PRACTICE LAB
             </h2>

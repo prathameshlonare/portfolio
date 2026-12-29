@@ -54,7 +54,7 @@ export function StackCategory({
             <IconComponent className="w-4 h-4 md:w-5 md:h-5" />
           </div>
           <div className="min-w-0">
-            <MonoLabel className="text-[#FF6B35] hidden sm:block">ECOSYSTEM CATEGORY</MonoLabel>
+            <MonoLabel className="text-[#C2410C] hidden sm:block">ECOSYSTEM CATEGORY</MonoLabel>
             <h3 id={`heading-${id}`} className="text-sm sm:text-base md:text-xl lg:text-2xl font-black text-[#1A1A2E] tracking-tight leading-tight">
               {title}
             </h3>

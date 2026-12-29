@@ -36,25 +36,31 @@ export function ScrollSection({
       if (prefersReducedMotion) return;
 
       const directionMap = {
-        up: { y: 60, x: 0 },
-        down: { y: -60, x: 0 },
-        left: { x: 60, y: 0 },
-        right: { x: -60, y: 0 },
+        up: { y: 20, x: 0 },
+        down: { y: -20, x: 0 },
+        left: { x: 20, y: 0 },
+        right: { x: -20, y: 0 },
       };
 
       const offset = directionMap[direction];
 
-      const domTargets = stagger
-        ? containerRef.current.children
-        : [containerRef.current];
+      const staggerItems = stagger
+        ? containerRef.current.querySelectorAll("[data-stagger-item]")
+        : null;
+      const domTargets =
+        stagger && staggerItems && staggerItems.length > 0
+          ? staggerItems
+          : stagger
+            ? containerRef.current.children
+            : [containerRef.current];
 
       gsap.from(domTargets, {
         opacity: 0,
         ...offset,
-        duration: 0.8,
+        duration: 0.5,
         delay,
         ease: "power3.out",
-        stagger: stagger ? 0.15 : 0,
+        stagger: stagger ? 0.08 : 0,
         scrollTrigger: {
           trigger: containerRef.current,
           start: "top 85%",

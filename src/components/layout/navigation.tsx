@@ -51,8 +51,8 @@ export function Navigation() {
   }, [mobileMenuOpen]);
 
   return (
-    <header className="sticky top-2 md:top-4 z-50 w-full max-w-7xl mx-auto px-3 sm:px-4 md:px-8 mb-6 md:mb-8">
-      <div className={`bg-white border-3 border-[#1A1A2E] shadow-[4px_4px_0px_#1A1A2E] md:shadow-[6px_6px_0px_#1A1A2E] px-3 flex items-center justify-between transition-all duration-200 ${scrolled ? "py-1.5 md:px-5 md:py-2" : "py-2.5 md:px-6 md:py-3"}`}>
+    <header className="sticky top-2 md:top-4 z-50 w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 mb-6 md:mb-8">
+      <div className={`bg-white border-3 border-[#1A1A2E] shadow-[4px_4px_0px_#1A1A2E] md:shadow-[6px_6px_0px_#1A1A2E] px-3 flex items-center justify-between transition-[padding] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${scrolled ? "py-1.5 md:px-5 md:py-2" : "py-2.5 md:px-6 md:py-3"}`}>
         {/* Brand Logo */}
         <TransitionLink href="/" className="flex items-center gap-2 md:gap-3 group">
           <div className="w-8 h-8 md:w-9 md:h-9 bg-[#FF6B35] border-2 border-[#1A1A2E] flex items-center justify-center text-white font-mono font-black text-lg md:text-xl shadow-[2px_2px_0px_#1A1A2E]">
@@ -62,7 +62,7 @@ export function Navigation() {
             <span className="font-mono font-extrabold text-xs md:text-sm tracking-wider uppercase text-[#1A1A2E]">
               PRATHAMESH.DEV
             </span>
-            <span className="font-mono text-[9px] md:text-[10px] text-zinc-500 font-semibold uppercase -mt-0.5">
+            <span className="font-mono text-[11px] text-zinc-500 font-semibold uppercase -mt-0.5">
               Cloud &amp; DevOps Engineer
             </span>
           </div>
@@ -78,11 +78,11 @@ export function Navigation() {
                 href={link.href}
                 className={`border-2 border-[#1A1A2E] font-mono font-bold text-xs px-3.5 py-1.5 shadow-[2px_2px_0px_#1A1A2E] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-[2px] active:translate-y-[2px] flex items-center gap-1.5 ${
                   isActive
-                    ? "bg-[#FF6B35] text-white"
+                    ? "bg-[#FF6B35] text-[#1A1A2E]"
                     : "bg-[#FAFAFA] text-[#1A1A2E]"
                 }`}
               >
-                <span className="text-[10px] opacity-60 font-semibold">{link.badge}</span>
+                <span className="text-[11px] opacity-60 font-semibold">{link.badge}</span>
                 {link.label}
               </TransitionLink>
             );
@@ -98,7 +98,7 @@ export function Navigation() {
           </a>
 
           <TransitionLink href="/contact/">
-            <span className="border-2 border-[#1A1A2E] bg-[#FF6B35] text-white font-mono font-bold text-xs px-3.5 py-1.5 shadow-[2px_2px_0px_#1A1A2E] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-[2px] active:translate-y-[2px] flex items-center gap-1.5">
+            <span className="border-2 border-[#1A1A2E] bg-[#FF6B35] text-[#1A1A2E] font-mono font-bold text-xs px-3.5 py-1.5 shadow-[2px_2px_0px_#1A1A2E] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-[2px] active:translate-y-[2px] flex items-center gap-1.5">
               Let&apos;s Talk <ArrowUpRight className="w-3.5 h-3.5" />
             </span>
           </TransitionLink>
@@ -120,10 +120,10 @@ export function Navigation() {
       {/* Mobile Drawer */}
       <div
         id="mobile-menu"
-        className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${
+        className={`md:hidden overflow-hidden origin-top-right transition-[max-height,opacity,transform] duration-200 ease-[cubic-bezier(0.32,0.72,0,1)] ${
           mobileMenuOpen
-            ? "max-h-[450px] opacity-100 mt-2 pointer-events-auto"
-            : "max-h-0 opacity-0 pointer-events-none"
+            ? "max-h-[450px] opacity-100 scale-100 mt-2 pointer-events-auto"
+            : "max-h-0 opacity-0 scale-95 pointer-events-none"
         }`}
         aria-hidden={!mobileMenuOpen}
         onKeyDown={(e) => {
@@ -141,12 +141,12 @@ export function Navigation() {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`border-2 border-[#1A1A2E] font-mono font-bold text-sm py-3.5 px-4 flex justify-between items-center min-h-[48px] ${
                   isActive
-                    ? "bg-[#FF6B35] text-white shadow-[2px_2px_0px_#1A1A2E]"
-                    : "bg-[#FAFAFA] text-[#1A1A2E] active:bg-[#FF6B35] active:text-white"
+                    ? "bg-[#FF6B35] text-[#1A1A2E] shadow-[2px_2px_0px_#1A1A2E]"
+                    : "bg-[#FAFAFA] text-[#1A1A2E] active:bg-[#FF6B35] active:text-[#1A1A2E]"
                 }`}
               >
                 <span>{link.label}</span>
-                <span className={`text-xs font-mono ${isActive ? "text-white" : "text-[#FF6B35]"}`}>{link.badge}</span>
+                <span className={`text-xs font-mono ${isActive ? "text-[#1A1A2E]" : "text-[#C2410C]"}`}>{link.badge}</span>
               </TransitionLink>
             );
           })}
