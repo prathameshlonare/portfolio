@@ -17,7 +17,7 @@ export default function Home() {
       <Navigation />
 
       {/* Main Content Sections — breathing room between sections */}
-      <main id="main-content" className="flex-1 flex flex-col gap-14 md:gap-20">
+      <main id="main-content" className="flex-1 flex flex-col gap-14 md:gap-20 pb-12 md:pb-16">
         <Hero />
         <ScrollSection>
           <Metrics />
