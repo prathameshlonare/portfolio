@@ -254,7 +254,7 @@ export function Footer() {
                 <span className="font-bold text-white">BORING &amp; PREDICTABLE</span>
               </p>
               <p className="mt-1.5 font-mono text-[11px] text-zinc-400">
-                S3 + CloudFront · eu-north-1
+                Cloudflare Pages · Global Edge
               </p>
               {uniqueVisitors !== null && (
                 <p className="mt-1.5 hidden border-t border-white/10 pt-1.5 font-mono text-[11px] text-zinc-400 sm:block">
